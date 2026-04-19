@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #F7FAFC;
+  color: #0F172A;
+}
+.dark body { background: #0B1220; color: #E2E8F0; }
+
+/* Focus ring */
+.input-base {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
+         focus:outline-none focus:ring-2 focus:ring-sky-accent focus:border-sky-accent
+         dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 placeholder:text-slate-400;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white
+         hover:bg-navy-700 active:bg-navy-800 disabled:opacity-50 disabled:cursor-not-allowed transition;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium
+         hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-700;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100
+         dark:text-slate-300 dark:hover:bg-slate-800;
+}
+.btn-danger {
+  @apply inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700;
+}
+.card {
+  @apply rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200
+         dark:bg-slate-900 dark:ring-slate-800;
+}
+.label {
+  @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+}
+.error-text { @apply mt-1 text-xs text-red-600; }
+.table-th {
+  @apply sticky top-0 z-10 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600
+         dark:bg-slate-800 dark:text-slate-300;
+}
+.table-td { @apply px-4 py-3 text-sm text-slate-700 dark:text-slate-200; }
+.row-striped:nth-child(even) { @apply bg-slate-50/60 dark:bg-slate-900/60; }
+
+/* Scrollbar polish */
+::-webkit-scrollbar { height: 10px; width: 10px; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
